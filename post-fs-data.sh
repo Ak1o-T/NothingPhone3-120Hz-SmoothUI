@@ -10,7 +10,7 @@ if [ -f "$SOURCE" ] && [ -f "$TARGET" ]; then
     mount | grep -q "$TARGET" || mount -o bind "$SOURCE" "$TARGET"
 fi
 
-# 2. Ensure NtOnlineConfig is deployed
+# 2. Ensure NtOnlineConfig is deployed and never locked with chattr +i
 DB_TARGET="/data/user_de/0/com.nothing.proxy/databases/NtOnlineConfig"
 DB_SOURCE="$MODDIR/NtOnlineConfig"
 

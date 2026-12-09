@@ -1,4 +1,6 @@
 analysis/
+releases/
+*.zip
 *.bak
 *.tmp
 .DS_Store

@@ -1,6 +1,6 @@
 id=nt_display_refresh
 name=Nothing Display 120Hz & Smooth UI
-version=v1.2
-versionCode=120
+version=v1.3
+versionCode=130
 author=Antigravity
-description=Принудительные 120 Гц с сохранением LTPO (1-10 Гц в простое) + плавные анимации UI (SurfaceFlinger, HWUI/Skia, uclamp, авто-AOT speed) + оптимизация памяти (ZRAM lz4, swappiness=60, UFS read_ahead=256). Совместимо с NothingBlurShortcuts и NothingBlurIcons.
+description=Принудительные 120 Гц с сохранением LTPO (1-10 Гц в простое) + плавные анимации UI (SurfaceFlinger, HWUI/Skia, uclamp, авто-AOT speed) + память/ZRAM/UFS + WebUI в KernelSU и чистое удаление. Совместимо с NothingBlurShortcuts, NothingBlurIcons и NothingOptimizer.

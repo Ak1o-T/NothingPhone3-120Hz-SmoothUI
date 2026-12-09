@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nothing Display 120Hz &amp; Smooth UI</title>
+<style>
+:root {
+  --bg: #070708;
+  --card: #131316;
+  --card-hover: #1c1c20;
+  --card-border: #242429;
+  --text-main: #f0f0f2;
+  --text-muted: #848490;
+  --nt-red: #e51920;
+  --c-green: #00e676;
+  --c-blue: #3d82ff;
+  --c-orange: #ff9100;
+  --safe-top: env(safe-area-inset-top, 24px);
+  --safe-bottom: env(safe-area-inset-bottom, 24px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+body { background: var(--bg); color: var(--text-main); min-height: 100vh; padding: calc(var(--safe-top) + 16px) 16px calc(var(--safe-bottom) + 32px); max-width: 600px; margin: 0 auto; user-select: none; }
+
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand-dot { width: 10px; height: 10px; background: var(--nt-red); border-radius: 50%; box-shadow: 0 0 10px var(--nt-red); }
+.brand-title { font-family: monospace; font-size: 17px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+.ver-pill { font-size: 11px; padding: 4px 10px; border-radius: 12px; background: #00e6761a; color: var(--c-green); border: 1px solid #00e67640; font-family: monospace; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+.stat-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 12px 8px; text-align: center; }
+.stat-lbl { font-size: 10px; color: var(--text-muted); font-family: monospace; letter-spacing: 0.5px; margin-bottom: 4px; text-transform: uppercase; }
+.stat-val { font-size: 18px; font-weight: 800; font-family: monospace; color: #fff; }
+.stat-sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; font-family: monospace; }
+
+.section-title { font-size: 12px; font-family: monospace; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+
+.card { background: var(--card); border: 1px solid var(--card-border); border-radius: 18px; padding: 14px 16px; margin-bottom: 16px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.row + .row { margin-top: 14px; padding-top: 14px; border-top: 1px solid #1e1e24; }
+.lbl { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.sub { font-size: 11px; color: var(--text-muted); line-height: 1.35; }
+
+.seg { display: flex; gap: 4px; background: #1c1c22; padding: 3px; border-radius: 10px; flex-shrink: 0; }
+.seg-btn { padding: 6px 10px; font-size: 12px; font-family: monospace; border-radius: 8px; cursor: pointer; color: var(--text-muted); border: none; background: transparent; transition: all 0.15s; }
+.seg-btn.on { background: var(--nt-red); color: #fff; font-weight: 700; }
+
+.aot-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.aot-item { display: flex; justify-content: space-between; align-items: center; background: #18181d; border: 1px solid #23232a; border-radius: 12px; padding: 9px 12px; }
+.aot-pkg { font-family: monospace; font-size: 12px; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge { font-family: monospace; font-size: 11px; padding: 3px 8px; border-radius: 8px; flex-shrink: 0; }
+.badge.ok { background: #00e6761a; color: var(--c-green); border: 1px solid #00e67640; }
+.badge.warn { background: #ff91001a; color: var(--c-orange); border: 1px solid #ff910040; }
+.badge.miss { background: #26262e; color: var(--text-muted); }
+
+.btn-primary { width: 100%; background: var(--nt-red); color: #fff; border: none; border-radius: 12px; padding: 12px; font-size: 13px; font-weight: 700; font-family: monospace; letter-spacing: 0.5px; cursor: pointer; transition: opacity 0.15s; }
+.btn-primary:active { opacity: 0.85; }
+.btn-primary:disabled { opacity: 0.5; cursor: default; }
+
+.btn-secondary { width: 100%; background: #22222a; color: #fff; border: 1px solid #2f2f39; border-radius: 12px; padding: 10px; font-size: 12px; font-weight: 600; font-family: monospace; cursor: pointer; margin-top: 8px; }
+.btn-secondary:active { background: #2c2c36; }
+
+.log-box { background: #0b0b0e; border: 1px solid #1c1c22; border-radius: 12px; padding: 10px 12px; font-family: monospace; font-size: 11px; color: #8c8c9a; min-height: 44px; max-height: 120px; overflow-y: auto; white-space: pre-wrap; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">
+    <div class="brand-dot"></div>
+    <div class="brand-title">Display 120Hz &amp; UI</div>
+  </div>
+  <div class="ver-pill">v1.3 • NP3</div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-lbl">DRM FPS</div>
+    <div id="val-fps" class="stat-val">--</div>
+    <div id="sub-mode" class="stat-sub">LTPO</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-lbl">ZRAM</div>
+    <div id="val-zram" class="stat-val">--</div>
+    <div id="sub-swap" class="stat-sub">swap --</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-lbl">UFS RA</div>
+    <div id="val-ra" class="stat-val">--</div>
+    <div class="stat-sub">KB</div>
+  </div>
+</div>
+
+<div class="section-title">ЭКРАН И АНИМАЦИИ</div>
+<div class="card">
+  <div class="row">
+    <div>
+      <div class="lbl">Режим герцовки</div>
+      <div class="sub">120 Гц везде с аппаратным LTPO (1–2 Гц в простое)</div>
+    </div>
+    <div class="seg">
+      <button id="mode-1" class="seg-btn" onclick="setRefreshMode('1')">120Hz</button>
+      <button id="mode-0" class="seg-btn" onclick="setRefreshMode('0')">Авто</button>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <div class="lbl">Масштаб анимаций</div>
+      <div class="sub">0.85x — оптимально для плавности живого блюра</div>
+    </div>
+    <div class="seg">
+      <button id="anim-0.75" class="seg-btn" onclick="setAnimScale('0.75')">0.75</button>
+      <button id="anim-0.85" class="seg-btn" onclick="setAnimScale('0.85')">0.85</button>
+      <button id="anim-1.0" class="seg-btn" onclick="setAnimScale('1.0')">1.0</button>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <div class="lbl">UFS Read-Ahead</div>
+      <div class="sub">Упреждающее чтение накопителя (КБ)</div>
+    </div>
+    <div class="seg">
+      <button id="ra-128" class="seg-btn" onclick="setReadAhead('128')">128</button>
+      <button id="ra-256" class="seg-btn" onclick="setReadAhead('256')">256</button>
+      <button id="ra-512" class="seg-btn" onclick="setReadAhead('512')">512</button>
+    </div>
+  </div>
+</div>
+
+<div class="section-title">AOT-КОМПИЛЯЦИЯ (SPEED)</div>
+<div class="card">
+  <div id="aot-list" class="aot-list">
+    <div class="aot-item"><span class="aot-pkg">Загрузка статусов...</span></div>
+  </div>
+  <button id="btn-aot" class="btn-primary" onclick="runAotCompile()">ПЕРЕКОМПИЛИРОВАТЬ В SPEED</button>
+  <button class="btn-secondary" onclick="refreshAll()">ОБНОВИТЬ СТАТУС</button>
+  <div id="log-box" class="log-box">Готов к работе. Настройки сохраняются в config.conf.</div>
+</div>
+
+<script>
+const MODDIR = "/data/adb/modules/nt_display_refresh";
+const PKGS = [
+  "com.nothing.launcher",
+  "com.android.systemui",
+  "com.nothing.bluricons",
+  "com.nothing.blurshortcuts"
+];
+
+let cfg = { ANIM_SCALE: "0.85", REFRESH_MODE: "1", READ_AHEAD_KB: "256", SWAPPINESS: "60" };
+
+function ksuExec(cmd) {
+  return new Promise(function(resolve) {
+    if (typeof ksu === "undefined" || !ksu.exec) {
+      resolve({ errno: -1, stdout: "", stderr: "no ksu bridge" });
+      return;
+    }
+    var cb = "__cb" + Date.now() + Math.floor(Math.random() * 1e6);
+    window[cb] = function(errno, stdout, stderr) {
+      delete window[cb];
+      resolve({ errno: errno, stdout: (stdout || "").trim(), stderr: (stderr || "").trim() });
+    };
+    try {
+      ksu.exec(cmd, "{}", cb);
+    } catch (e) {
+      delete window[cb];
+      resolve({ errno: -1, stdout: "", stderr: String(e) });
+    }
+  });
+}
+
+function log(msg) {
+  document.getElementById("log-box").textContent = msg;
+}
+
+function toast(msg) {
+  if (typeof ksu !== "undefined" && ksu.toast) {
+    try { ksu.toast(msg); } catch (e) {}
+  }
+}
+
+async function saveConfig() {
+  var content =
+    "ANIM_SCALE=" + cfg.ANIM_SCALE + "\n" +
+    "REFRESH_MODE=" + cfg.REFRESH_MODE + "\n" +
+    "READ_AHEAD_KB=" + cfg.READ_AHEAD_KB + "\n" +
+    "SWAPPINESS=" + cfg.SWAPPINESS + "\n";
+  await ksuExec("printf '" + content + "' > " + MODDIR + "/config.conf");
+}
+
+function highlightButtons() {
+  ["1", "0"].forEach(function(v) {
+    var el = document.getElementById("mode-" + v);
+    if (el) el.classList.toggle("on", cfg.REFRESH_MODE === v);
+  });
+  ["0.75", "0.85", "1.0"].forEach(function(v) {
+    var el = document.getElementById("anim-" + v);
+    if (el) el.classList.toggle("on", parseFloat(cfg.ANIM_SCALE) === parseFloat(v));
+  });
+  ["128", "256", "512"].forEach(function(v) {
+    var el = document.getElementById("ra-" + v);
+    if (el) el.classList.toggle("on", cfg.READ_AHEAD_KB === v);
+  });
+}
+
+async function setRefreshMode(mode) {
+  cfg.REFRESH_MODE = mode;
+  highlightButtons();
+  await saveConfig();
+  await ksuExec(
+    "settings put global display_refresh_rate_mode " + mode + "; " +
+    "settings put system display_refresh_rate_mode " + mode + "; " +
+    "settings put system peak_refresh_rate 120.0; " +
+    "settings put system min_refresh_rate 0.0"
+  );
+  var label = mode === "1" ? "120 Гц + LTPO" : "Динамическая";
+  log("Режим герцовки: " + label);
+  toast(label);
+  refreshStats();
+}
+
+async function setAnimScale(scale) {
+  cfg.ANIM_SCALE = scale;
+  highlightButtons();
+  await saveConfig();
+  await ksuExec(
+    "settings put global window_animation_scale " + scale + "; " +
+    "settings put global transition_animation_scale " + scale + "; " +
+    "settings put global animator_duration_scale " + scale
+  );
+  log("Масштаб анимаций установлен: " + scale + "x");
+  toast("Анимации: " + scale + "x");
+}
+
+async function setReadAhead(kb) {
+  cfg.READ_AHEAD_KB = kb;
+  highlightButtons();
+  await saveConfig();
+  await ksuExec("for q in /sys/block/sd*/queue/read_ahead_kb; do [ -f \"$q\" ] && echo " + kb + " > \"$q\"; done");
+  log("UFS read_ahead_kb установлен: " + kb + " КБ");
+  toast("UFS RA: " + kb + " KB");
+  refreshStats();
+}
+
+async function refreshStats() {
+  var cmd = [
+    "fps=$(cat /sys/class/drm/card0-sde-crtc-0/measured_fps 2>/dev/null | awk '{print $2}')",
+    "mode=$(settings get global display_refresh_rate_mode 2>/dev/null)",
+    "anim=$(settings get global animator_duration_scale 2>/dev/null)",
+    "zram=$(cat /sys/block/zram0/comp_algorithm 2>/dev/null | grep -o '\\[[^]]*\\]' | tr -d '[]')",
+    "swap=$(cat /proc/sys/vm/swappiness 2>/dev/null)",
+    "ra=$(cat /sys/block/sda/queue/read_ahead_kb 2>/dev/null)",
+    "echo \"$fps|$mode|$anim|$zram|$swap|$ra\""
+  ].join("; ");
+
+  var res = await ksuExec(cmd);
+  if (res.errno === 0 && res.stdout) {
+    var p = res.stdout.split("|");
+    document.getElementById("val-fps").textContent = p[0] ? Math.round(parseFloat(p[0])) : "--";
+    document.getElementById("sub-mode").textContent = p[1] === "1" ? "120Hz High" : "Dynamic";
+    document.getElementById("val-zram").textContent = (p[3] || "--").toUpperCase();
+    document.getElementById("sub-swap").textContent = "swap " + (p[4] || "--");
+    document.getElementById("val-ra").textContent = p[5] || "--";
+    if (p[1] === "0" || p[1] === "1") cfg.REFRESH_MODE = p[1];
+    if (p[2] && p[2] !== "null") cfg.ANIM_SCALE = p[2];
+    if (p[5]) cfg.READ_AHEAD_KB = p[5];
+    highlightButtons();
+  }
+}
+
+async function refreshAot() {
+  var cmd = "";
+  PKGS.forEach(function(pkg) {
+    cmd += "if pm path " + pkg + " >/dev/null 2>&1; then " +
+           "st=$(dumpsys package " + pkg + " 2>/dev/null | grep -m1 'arm64:.*status=' | sed -n 's/.*status=\\([^]]*\\).*/\\1/p'); " +
+           "echo '" + pkg + ":'\"${st:-unknown}\"; " +
+           "else echo '" + pkg + ":not_installed'; fi; ";
+  });
+  var res = await ksuExec(cmd);
+  var listEl = document.getElementById("aot-list");
+  listEl.innerHTML = "";
+  var lines = res.stdout ? res.stdout.split("\n") : [];
+  lines.forEach(function(line) {
+    if (!line.includes(":")) return;
+    var parts = line.split(":");
+    var pkg = parts[0];
+    var st = parts[1];
+    var cls = st === "speed" ? "ok" : (st === "not_installed" ? "miss" : "warn");
+    var txt = st === "not_installed" ? "нет" : st;
+    var div = document.createElement("div");
+    div.className = "aot-item";
+    div.innerHTML = '<span class="aot-pkg">' + pkg + '</span><span class="badge ' + cls + '">' + txt + '</span>';
+    listEl.appendChild(div);
+  });
+}
+
+async function runAotCompile() {
+  var btn = document.getElementById("btn-aot");
+  btn.disabled = true;
+  btn.textContent = "КОМПИЛЯЦИЯ...";
+  log("Запуск AOT speed для системных UI и NothingBlur...");
+  var cmd = "";
+  PKGS.forEach(function(pkg) {
+    cmd += "if pm path " + pkg + " >/dev/null 2>&1; then " +
+           "cmd package compile -m speed -f " + pkg + " >/dev/null 2>&1 && echo 'OK: " + pkg + "'; fi; ";
+  });
+  var res = await ksuExec(cmd);
+  log(res.stdout || "Компиляция завершена.");
+  toast("AOT speed завершён");
+  btn.disabled = false;
+  btn.textContent = "ПЕРЕКОМПИЛИРОВАТЬ В SPEED";
+  await refreshAot();
+}
+
+async function refreshAll() {
+  await refreshStats();
+  await refreshAot();
+}
+
+refreshAll();
+</script>
+</body>
+</html>

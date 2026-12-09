@@ -55,7 +55,17 @@
         {
             "package": "tv.twitch.android.app",
             "rate": "120,120,60",
-            "disableSv": true
+            "disableSv": true,
+            "activities": [
+                {
+                    "activity": "tv.twitch.android.app/tv.twitch.android.feature.viewer.landing.ViewerLandingActivity",
+                    "rate": "120,120,60"
+                },
+                {
+                    "activity": "tv.twitch.android.app/tv.twitch.android.app.core.LandingActivity",
+                    "rate": "120,120,60"
+                }
+            ]
         },
         {
             "package": "com.android.chrome",

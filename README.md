@@ -45,15 +45,19 @@ This module lifts all artificial limits, allowing the entire system UI and all a
    * **HWUI / Skia Vulkan Caches:** Expands `layer_cache_size` (64 MB), `texture_cache_size` (96 MB), `path_cache_size` (48 MB), and `drop_shadow_cache_size` (8 MB) for stutter-free real-time blur.
    * **Scheduler Headroom & Snappy Animations:** Sets `cpu.uclamp.min` (`top-app=15%`, `foreground_window=10%`) and `0.85x` animation scales (preserving `ValueAnimator` physics).
    * **Auto-AOT `speed` Maintenance:** Automatically ensures `speed` compilation for `com.nothing.launcher`, `com.android.systemui`, `com.nothing.bluricons`, and `com.nothing.blurshortcuts` after OTA or app updates.
-7. **Memory, ZRAM & UFS I/O Tuning (New in v1.2):**
-   * **ZRAM `lz4` Compression:** Switches ZRAM from `lzo-rle` to faster `lz4` to reduce CPU overhead and micro-stutters when minimizing heavy games or switching apps.
+7. **Memory, ZRAM & UFS I/O Tuning (v1.2):**
+   * **ZRAM `lz4` Compression:** Switches ZRAM from `lzo-rle` to faster `lz4` (safely skipping `swapoff` if ZRAM is already heavily populated) to reduce CPU overhead and micro-stutters.
    * **Balanced Swapping (`vm.swappiness=60`):** Keeps apps, Launcher, and SystemUI caches in fast RAM longer instead of aggressively swapping at `100`.
-   * **UFS Storage (`read_ahead_kb=256`):** Tuned for faster random read access and snappier app launches.
+   * **UFS Storage (`read_ahead_kb=256`):** Applied at boot and re-enforced post-boot so vendor init scripts cannot reset it to `512`.
+8. **KernelSU WebUI, Clean Uninstall & LTPO Polish (New in v1.3):**
+   * **Built-in KernelSU WebUI:** Live DRM FPS / ZRAM / UFS status, 1-tap refresh mode switch (`120Hz + LTPO` / `Auto`), animation scale picker (`0.75x / 0.85x / 1.0x`), UFS read-ahead selector, and 1-tap AOT `speed` recompilation after updating *NothingBlurIcons* / *NothingBlurShortcuts*.
+   * **Clean Uninstall (`uninstall.sh`):** Restores the original `NtOnlineConfig` backup and resets display/animation settings when removing the module.
+   * **Refined LTPO & Render Pipeline:** Removes `min_refresh_rate=120.0` vote conflicts, drops `chattr +i` from installers (relying solely on the SQLite trigger), and enables `debug.sf.auto_latch_unsignaled=1`.
 
 ---
 
 ### Installation:
-1. Download `NothingDisplayOptimizer-v1.2.zip` from the [Releases](https://github.com/Ak1o-T/NothingPhone3-120Hz-SmoothUI/releases) section.
+1. Download `NothingDisplayOptimizer-v1.3.zip` from the [Releases](https://github.com/Ak1o-T/NothingPhone3-120Hz-SmoothUI/releases) section.
 2. Open **KernelSU**, **APatch**, or **Magisk**.
 3. Navigate to **Modules** -> **Install from storage** and select the `.zip`.
 4. Reboot your device.
@@ -94,15 +98,19 @@ This module lifts all artificial limits, allowing the entire system UI and all a
    * **Увеличенные кэши `HWUI` / Skia Vulkan:** Расширены кэши слоёв (`64`), текстур (`96`), путей (`48`) и теней (`8`) для плавного рендеринга живого блюра без выгрузок из видеопамяти.
    * **Запас планировщика и отзывчивость:** Выставлены `cpu.uclamp.min` (`top-app=15%`, `foreground_window=10%`) и масштаб анимаций `0.85` (без отключения `ValueAnimator`).
    * **Авто-поддержка AOT `speed`:** Автоматически проверяет и поддерживает полную компиляцию `speed` для `com.nothing.launcher`, `com.android.systemui`, `com.nothing.bluricons` и `com.nothing.blurshortcuts` после обновлений.
-7. **Оптимизация памяти, ZRAM и UFS I/O (Новое в v1.2):**
-   * **ZRAM `lz4`:** Переключает сжатие ZRAM с `lzo-rle` на более быстрый `lz4` — меньше нагрузки на CPU и микрофризов при сворачивании тяжёлых игр и переключении приложений.
+7. **Оптимизация памяти, ZRAM и UFS I/O (v1.2):**
+   * **ZRAM `lz4`:** Переключает сжатие ZRAM с `lzo-rle` на более быстрый `lz4` (безопасно, без фризов при заполненном swap).
    * **Умеренный своппинг (`vm.swappiness=60`):** Дольше удерживает приложения и кэш лаунчера/SystemUI в быстрой ОЗУ вместо агрессивного сброса в ZRAM (`100`).
-   * **Накопитель UFS (`read_ahead_kb=256`):** Снижено лишнее упреждающее чтение для более быстрого случайного доступа и запуска приложений.
+   * **Накопитель UFS (`read_ahead_kb=256`):** Применяется при старте и повторно закрепляется после загрузки, чтобы системные скрипты не сбрасывали значение обратно на `512`.
+8. **WebUI в KernelSU, чистое удаление и полировка LTPO (Новое в v1.3):**
+   * **Встроенный WebUI в KernelSU:** Живой статус DRM FPS / ZRAM / UFS, переключение режима герцовки (`120 Гц + LTPO` / `Авто`), выбор масштаба анимаций (`0.75 / 0.85 / 1.0`), выбор `read_ahead_kb` и перекомпиляция AOT `speed` в 1 тап после обновлений *NothingBlurIcons* / *NothingBlurShortcuts*.
+   * **Чистое удаление (`uninstall.sh`):** При удалении модуля автоматически восстанавливает бэкап `NtOnlineConfig` и возвращает стоковые настройки экрана и анимаций.
+   * **Улучшенный LTPO и рендер:** Убран конфликтный `min_refresh_rate=120.0`, удалён `chattr +i` из установщиков (защита полностью на SQLite-триггере), добавлен `debug.sf.auto_latch_unsignaled=1`.
 
 ---
 
 ### Установка:
-1. Скачайте архив `NothingDisplayOptimizer-v1.2.zip` из раздела [Releases](https://github.com/Ak1o-T/NothingPhone3-120Hz-SmoothUI/releases).
+1. Скачайте архив `NothingDisplayOptimizer-v1.3.zip` из раздела [Releases](https://github.com/Ak1o-T/NothingPhone3-120Hz-SmoothUI/releases).
 2. Откройте **KernelSU**, **APatch** или **Magisk**.
 3. Перейдите во вкладку **Модули** -> **Установить из хранилища** и выберите скачанный `.zip`.
 4. Перезагрузите устройство.

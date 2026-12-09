@@ -1,5 +1,6 @@
 # Enable SurfaceFlinger client composition cache (reduces GPU re-compositing with live blur)
 debug.sf.disable_client_composition_cache=0
+debug.sf.auto_latch_unsignaled=1
 
 # SurfaceFlinger 120Hz phase durations (cuts ~24ms pipeline latency while keeping 8.33ms budget safe)
 debug.sf.early.app.duration=10000000
